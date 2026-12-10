@@ -1,0 +1,11 @@
+# Todo lo que no sea un fichero real pasa por index.php (/mivideo, /mivideo/video...).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# El vídeo no se comprime: no gana nada y rompería las respuestas por rangos.
+<IfModule mod_setenvif.c>
+    SetEnvIfNoCase Request_URI "/video$" no-gzip dont-vary
+</IfModule>
